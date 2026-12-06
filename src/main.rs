@@ -392,10 +392,16 @@ async fn main() {
         | ApplicationFlags::GATEWAY_MESSAGE_CONTENT_LIMITED;
     let has_message_content = app.flags.unwrap_or_default().intersects(message_content_flags);
     let intents = if has_message_content {
-        println!("Automatic previews are enabled.");
+        println!(
+            "Auto-post a GIF when a compatible model is posted in a server channel \
+             (Message Content intent enabled)."
+        );
         GatewayIntents::GUILD_MESSAGES | GatewayIntents::MESSAGE_CONTENT
     } else {
-        println!("Message Content intent is unavailable. Use Apps > Preview 3d model.");
+        println!(
+            "Generate a GIF by right-clicking a message and choosing Apps > Preview 3d model \
+             (Message Content intent unavailable)."
+        );
         GatewayIntents::empty()
     };
 
