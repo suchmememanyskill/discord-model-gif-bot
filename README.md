@@ -2,13 +2,15 @@
 
 Converts posted 3d models in a discord channel (stl/3mf/obj/gcode/step) into a .gif that is posted in the same channel.
 
-When invited to a guild, posted 3d models will be converted to a .gif and this gif will be posted to the same channel.
+When installed to a server with the Message Content intent enabled for the app, the bot automatically previews posted 3D models in the same channel.
 
-When installed to the user, a message can be right clicked, and a .gif can be generated under the apps section.
+With a server or user installation, right-click a message and choose **Apps → Preview 3d model** to generate a GIF. This command works without the Message Content intent.
 
 ![3DBenchy](3DBenchy.gif)
 
 ## Setup
+
+The bot detects Message Content access at startup. Set **Message Content Intent** on the **Bot** page of the Discord Developer Portal and restart the bot to change modes.
 
 Docker compose example:
 ```yml

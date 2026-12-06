@@ -6,6 +6,7 @@ use std::time::Instant;
 
 use libmeshthumbnail::parse_model;
 use libmeshthumbnail::render;
+use serenity::all::ApplicationFlags;
 use serenity::all::Attachment;
 use serenity::all::CommandId;
 use serenity::all::CreateAttachment;
@@ -16,6 +17,8 @@ use serenity::all::CreateMessage;
 use serenity::all::InteractionContext;
 use serenity::async_trait;
 use serenity::builder::CreateCommand;
+use serenity::client::ClientBuilder;
+use serenity::http::Http;
 use serenity::model::application::{Command, Interaction};
 use serenity::model::channel::Message;
 use serenity::model::gateway::Ready;
@@ -359,8 +362,6 @@ impl EventHandler for Handler {
 async fn main() {
     let token = env::var("DISCORD_TOKEN").expect("Expected a token in the environment");
 
-    let intents = GatewayIntents::GUILD_MESSAGES | GatewayIntents::MESSAGE_CONTENT;
-
     let context = Handler {
         gifski_path: env::var("GIFSKI_PATH").expect("Expected a gifski path in the environment"),
         frames_per_second: env::var("FRAMES_PER_SECOND")
@@ -382,7 +383,23 @@ async fn main() {
         panic!("Invalid paths provided in the environment variables.");
     }
 
-    let mut client = Client::builder(&token, intents)
+    let http = Http::new(&token);
+    let app = http
+        .get_current_application_info()
+        .await
+        .expect("Failed to fetch Discord application info");
+    let message_content_flags = ApplicationFlags::GATEWAY_MESSAGE_CONTENT
+        | ApplicationFlags::GATEWAY_MESSAGE_CONTENT_LIMITED;
+    let has_message_content = app.flags.unwrap_or_default().intersects(message_content_flags);
+    let intents = if has_message_content {
+        println!("Automatic previews are enabled.");
+        GatewayIntents::GUILD_MESSAGES | GatewayIntents::MESSAGE_CONTENT
+    } else {
+        println!("Message Content intent is unavailable. Use Apps > Preview 3d model.");
+        GatewayIntents::empty()
+    };
+
+    let mut client = ClientBuilder::new_with_http(http, intents)
         .event_handler(context)
         .await
         .expect("Err creating client");
