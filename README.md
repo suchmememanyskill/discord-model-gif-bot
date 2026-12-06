@@ -6,6 +6,8 @@ When installed to a server with the Message Content intent enabled for the app, 
 
 With a server or user installation, right-click a message and choose **Apps → Preview 3d model** to generate a GIF. This command works without the Message Content intent.
 
+For the bot hosted by **suchmememanyskill**, see the [Privacy Policy](PRIVACY.md) and [Terms of Service](TERMS.md).
+
 ![3DBenchy](3DBenchy.gif)
 
 ## Setup
